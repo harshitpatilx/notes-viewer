@@ -1,7 +1,16 @@
-from core.library import Library
+import tkinter as tk
 
-library = Library()
+from gui.main_window import MainWindow
 
-notes = library.load_notes()
 
-print(notes)
+def main():
+
+    root = tk.Tk()
+
+    MainWindow(root)
+
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
