@@ -3,9 +3,11 @@ from tkinter import ttk
 
 class PDFViewer(ttk.Frame):
 
-    def __init__(self, parent):
+    def __init__(self, parent, state):
 
         super().__init__(parent)
+
+        self.state = state
 
         self.create_widgets()
 
@@ -22,7 +24,7 @@ class PDFViewer(ttk.Frame):
             padx=20,
             pady=(20, 5)
         )
-
+        
         self.subject_label = ttk.Label(
             self,
             text="",
@@ -50,6 +52,12 @@ class PDFViewer(ttk.Frame):
 
     def open_note(self, note):
 
-        self.title_label.config(text=note["topic"])
+        self.state.current_note = note
 
-        self.subject_label.config(text=note["subject"])
+        self.title_label.config(
+            text=note.topic
+        )
+
+        self.subject_label.config(
+            text=note.display_subject
+        )

@@ -6,6 +6,7 @@ from gui.pdf_viewer import PDFViewer
 from gui.toolbar import Toolbar
 from gui.menu import MenuBar
 from core.library import Library
+from core.app_state import AppState
 
 
 class MainWindow:
@@ -27,6 +28,8 @@ class MainWindow:
         self.sidebar.populate(notes)
 
         self.sidebar.bind_selection(self.open_note)
+
+        self.state = AppState()
 
     def create_layout(self):
 
@@ -54,7 +57,10 @@ class MainWindow:
         self.sidebar.grid(row=0, column=0, sticky="ns")
 
         # PDF Viewer
-        self.viewer = PDFViewer(self.main_frame)
+        self.viewer = PDFViewer(
+            self.main_frame,
+            self.state
+        )
         self.viewer.grid(row=0, column=1, sticky="nsew")
 
         # Toolbar
@@ -65,4 +71,4 @@ class MainWindow:
 
         self.viewer.open_note(note)
 
-        print(note["path"])
+        print(note.path)

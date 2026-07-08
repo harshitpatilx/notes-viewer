@@ -37,20 +37,18 @@ class Sidebar(ttk.Frame):
         self.tree.delete(*self.tree.get_children())
         self.note_map.clear()
 
-        subjects = {}
-
-        icons = {
-            "Maths": "📘",
-            "Physics": "⚛",
-            "Chemistry": "🧪"
+        subjects = {
+            "Maths": "📘 Mathematics",
+            "Physics": "⚛ Physics",
+            "Chemistry": "🧪 Chemistry"
         }
 
-        for subject in icons:
+        for subject, title in subjects.items():
 
             item = self.tree.insert(
                 "",
                 "end",
-                text=f"{icons[subject]} {subject}",
+                text=title,
                 open=True
             )
 
@@ -59,9 +57,9 @@ class Sidebar(ttk.Frame):
         for note in notes:
 
             node = self.tree.insert(
-                subjects[note["subject"]],
+                subjects[note.subject],
                 "end",
-                text=f'{note["code"]}  {note["topic"]}'
+                text=note.display_name
             )
 
             self.note_map[node] = note
