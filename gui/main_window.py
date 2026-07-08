@@ -5,6 +5,7 @@ from gui.sidebar import Sidebar
 from gui.pdf_viewer import PDFViewer
 from gui.toolbar import Toolbar
 from gui.menu import MenuBar
+from core.library import Library
 
 
 class MainWindow:
@@ -18,6 +19,14 @@ class MainWindow:
         self.root.minsize(1000, 700)
 
         self.create_layout()
+
+        self.library = Library()
+
+        notes = self.library.load_notes()
+
+        self.sidebar.populate(notes)
+
+        self.sidebar.bind_selection(self.open_note)
 
     def create_layout(self):
 
@@ -51,3 +60,9 @@ class MainWindow:
         # Toolbar
         self.toolbar = Toolbar(self.root)
         self.toolbar.pack(fill="x")
+    
+    def open_note(self, note):
+
+        self.viewer.open_note(note)
+
+        print(note["path"])

@@ -1,4 +1,3 @@
-import tkinter as tk
 from tkinter import ttk
 
 
@@ -12,26 +11,45 @@ class PDFViewer(ttk.Frame):
 
     def create_widgets(self):
 
-        self.title = ttk.Label(
+        self.title_label = ttk.Label(
             self,
             text="No note selected",
-            font=("Segoe UI", 18, "bold")
+            font=("Segoe UI", 20, "bold")
         )
 
-        self.title.pack(anchor="w", padx=20, pady=(20, 5))
+        self.title_label.pack(
+            anchor="w",
+            padx=20,
+            pady=(20, 5)
+        )
 
-        self.subject = ttk.Label(
+        self.subject_label = ttk.Label(
             self,
             text="",
             font=("Segoe UI", 11)
         )
 
-        self.subject.pack(anchor="w", padx=20)
+        self.subject_label.pack(
+            anchor="w",
+            padx=20
+        )
+
+        ttk.Separator(self).pack(
+            fill="x",
+            padx=20,
+            pady=10
+        )
 
         self.placeholder = ttk.Label(
             self,
-            text="\n\nPDF Viewer Area",
+            text="PDF Viewer Coming Soon",
             font=("Segoe UI", 16)
         )
 
         self.placeholder.pack(expand=True)
+
+    def open_note(self, note):
+
+        self.title_label.config(text=note["topic"])
+
+        self.subject_label.config(text=note["subject"])
